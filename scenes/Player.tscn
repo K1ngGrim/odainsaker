@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bvrwmxsxn75yv"]
+
+[ext_resource type="Script" uid="uid://mhdj6vdij6y3" path="res://scenes/Player.cs" id="1_p0vlq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5q5h1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
+
+[node name="Player" type="CharacterBody3D" unique_id=262160432]
+collision_layer = 2
+script = ExtResource("1_p0vlq")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1029853049]
+
+[node name="CameraBoom" type="SpringArm3D" parent="CameraPivot" unique_id=838765229]
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraBoom" unique_id=596281751]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=254497550]
+mesh = SubResource("CapsuleMesh_5q5h1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=274048822]
+shape = SubResource("CapsuleShape3D_p0vlq")

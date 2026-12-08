@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://bvrwmxsxn75yv"]
 
 [ext_resource type="Script" uid="uid://mhdj6vdij6y3" path="res://scenes/Player.cs" id="1_p0vlq"]
+[ext_resource type="PackedScene" uid="uid://1rohjjkrntmk" path="res://assets/characters/PeopleWarrior.glb" id="2_v6fml"]
+[ext_resource type="PackedScene" uid="uid://uoxqht25ckan" path="res://assets/items/Sword.fbx" id="3_3li8b"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_5q5h1"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2wye"]
+size = Vector3(0.7895508, 1.80896, 0.51171875)
 
 [node name="Player" type="CharacterBody3D" unique_id=262160432]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
 collision_layer = 2
 script = ExtResource("1_p0vlq")
 
@@ -17,8 +19,19 @@ spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraBoom" unique_id=596281751]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=254497550]
-mesh = SubResource("CapsuleMesh_5q5h1")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=928919392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0036621094, -0.05303955, 0)
+shape = SubResource("BoxShape3D_e2wye")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=274048822]
-shape = SubResource("CapsuleShape3D_p0vlq")
+[node name="Model" parent="." unique_id=1134564848 instance=ExtResource("2_v6fml")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.0025047362, -0.9567344, -0.025192603)
+
+[node name="RightHand" type="BoneAttachment3D" parent="Model/PeopleWarrior_Rig/Skeleton3D" parent_id_path=PackedInt32Array(1134564848, 1047182167) index="1" unique_id=15367375]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -0.3125, 1.125, 0)
+bone_name = "Forearm_R"
+bone_idx = 5
+
+[node name="Sword" parent="Model/PeopleWarrior_Rig/Skeleton3D/RightHand" unique_id=497675492 instance=ExtResource("3_3li8b")]
+transform = Transform3D(1.6983871e-15, 3.885457e-08, 0.88888896, -0.88888896, 3.885457e-08, 0, -3.885457e-08, -0.88888896, 3.885457e-08, 0.0084089935, 0.30689305, -0.027991915)
+
+[editable path="Model"]

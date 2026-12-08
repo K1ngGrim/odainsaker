@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ds6r4eors28bs"]
 
 [ext_resource type="PackedScene" uid="uid://bvrwmxsxn75yv" path="res://scenes/Player.tscn" id="1_kqs1s"]
+[ext_resource type="Script" uid="uid://dukrfjiu0h1rb" path="res://scrips/world/VoxelWorld.cs" id="2_32lhk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kqs1s"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,14 +16,6 @@ sky = SubResource("Sky_32lhk")
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_io8um"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_io8um"]
-albedo_color = Color(0.13176179, 0.35453853, 0, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_kqs1s"]
-size = Vector3(200.73431, 3.5550537, 200.62653)
-
 [node name="World" type="Node3D" unique_id=1389957653]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2142155597]
@@ -32,16 +25,10 @@ environment = SubResource("Environment_7g83o")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=647644094]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=458443267]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
-mesh = SubResource("PlaneMesh_io8um")
-surface_material_override/0 = SubResource("StandardMaterial3D_io8um")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1501376848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19044876, -1.7207143, -0.2340393)
-shape = SubResource("BoxShape3D_kqs1s")
-
 [node name="Player" parent="." unique_id=262160432 instance=ExtResource("1_kqs1s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1254187, 0)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 1.1254187, 0)
+
+[node name="Voxelworld" type="Node3D" parent="." unique_id=737621596 node_paths=PackedStringArray("Player")]
+script = ExtResource("2_32lhk")
+WorldSize = 16
+Player = NodePath("../Player")

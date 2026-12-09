@@ -26,7 +26,7 @@ shape = SubResource("BoxShape3D_e2wye")
 [node name="Model" parent="." unique_id=1134564848 instance=ExtResource("2_v6fml")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.0025047362, -0.9567344, -0.025192603)
 
-[node name="RightHand" type="BoneAttachment3D" parent="Model/PeopleWarrior_Rig/Skeleton3D" parent_id_path=PackedInt32Array(1134564848, 1047182167) index="1" unique_id=15367375]
+[node name="RightHand" type="BoneAttachment3D" parent="Model/PeopleWarrior_Rig/Skeleton3D" parent_id_path=PackedInt32Array(1134564848, 1869598192) index="1" unique_id=15367375]
 transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, -0.3125, 1.125, 0)
 bone_name = "Forearm_R"
 bone_idx = 5
